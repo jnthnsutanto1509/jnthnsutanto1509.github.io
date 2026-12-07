@@ -39,7 +39,10 @@ nav.main a{text-decoration:none;font-size:12.5px;letter-spacing:.14em;text-trans
 nav.main a:hover{color:var(--ink);border-bottom-color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:10px;flex:none}
 .lang{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;border:1px solid var(--line);border-radius:4px;padding:4px 6px;color:var(--faint);white-space:nowrap}
-.lang b{background:var(--accent-soft);color:var(--chip-ink);border-radius:3px;padding:2px 7px;font-weight:700}
+.lang button{background:transparent;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border-radius:3px;padding:2px 7px}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--accent-soft);color:var(--chip-ink);font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .theme-toggle{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 10px 5px 8px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;line-height:1.6}
 .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -119,7 +122,6 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
 @media(max-width:560px){
   .nav-inner{padding:14px 18px;gap:12px}
   .brand span{display:none}
-  .lang{display:none}
 }
 @media(prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -133,11 +135,11 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
       <span>Jonathan&nbsp;Sutanto</span>
     </a>
     <nav class="main" aria-label="Navigasi">
-      <a href="#beranda">Beranda</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#pengalaman">Pengalaman</a>
-      <a href="#keahlian">Keahlian</a>
-      <a href="#kontak">Kontak</a>
+      <a href="#beranda" data-i18n="nav-home">Beranda</a>
+      <a href="#tentang" data-i18n="nav-about">Tentang</a>
+      <a href="#pengalaman" data-i18n="nav-exp">Pengalaman</a>
+      <a href="#keahlian" data-i18n="nav-skills">Keahlian</a>
+      <a href="#kontak" data-i18n="nav-contact">Kontak</a>
     </nav>
     <div class="header-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode gelap" aria-pressed="false">
@@ -145,7 +147,9 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
         <svg class="px icon-sun" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="6" width="4" height="4" fill="#c9a227"/><rect x="7" y="2" width="2" height="2" fill="#c9a227"/><rect x="7" y="12" width="2" height="2" fill="#c9a227"/><rect x="2" y="7" width="2" height="2" fill="#c9a227"/><rect x="12" y="7" width="2" height="2" fill="#c9a227"/><rect x="3" y="3" width="2" height="2" fill="#c9a227"/><rect x="11" y="3" width="2" height="2" fill="#c9a227"/><rect x="3" y="11" width="2" height="2" fill="#c9a227"/><rect x="11" y="11" width="2" height="2" fill="#c9a227"/></svg>
         <span id="themeLabel">Gelap</span>
       </button>
-      <span class="lang"><b>ID</b> | EN</span>
+      <div class="lang" role="group" aria-label="Pilihan bahasa / Language">
+        <button type="button" id="langId" aria-pressed="true">ID</button><span aria-hidden="true">|</span><button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -157,10 +161,10 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
       <div>
         <p class="eyebrow">Jonathan Sutanto</p>
         <h1>Data Intelligence<br>Specialist<span class="px-cursor" aria-hidden="true"></span></h1>
-        <p class="lead">Mengubah data mentah menjadi keputusan. Spesialisasi di SQL, Python, Power BI, dan ETL untuk data perbankan dan operasional — berbasis di Kab. Bogor, Indonesia.</p>
+        <p class="lead" data-i18n="hero-lead">Mengubah data mentah menjadi keputusan. Spesialisasi di SQL, Python, Power BI, dan ETL untuk data perbankan dan operasional — berbasis di Kab. Bogor, Indonesia.</p>
         <div class="hero-actions">
-          <a class="btn" href="#pengalaman">Lihat Pengalaman <span aria-hidden="true">→</span></a>
-          <a class="link-u" href="#kontak">Diskusi &amp; Kontak</a>
+          <a class="btn" href="#pengalaman" data-i18n="hero-btn">Lihat Pengalaman <span aria-hidden="true">→</span></a>
+          <a class="link-u" href="#kontak" data-i18n="hero-link">Diskusi &amp; Kontak</a>
         </div>
       </div>
       <div>
@@ -169,22 +173,22 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
         </div>
         <p class="photo-cap">
           <svg class="px px-float" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="3" fill="#3f7fb5"/><rect x="4" y="4" width="8" height="8" fill="#a9cbe8"/><rect x="6" y="6" width="4" height="4" fill="#1d2b3a"/></svg>
-          Kab. Bogor, Indonesia — terbuka untuk peluang &amp; kolaborasi data.
+          <span data-i18n="photo-cap">Kab. Bogor, Indonesia — terbuka untuk peluang &amp; kolaborasi data.</span>
         </p>
       </div>
     </div>
     <div class="hero-meta">
-      <div><b>3.61</b><span>IPK / 4.00 — UMN</span></div>
-      <div><b>830</b><span>Skor TOEIC / 990</span></div>
-      <div><b>2025</b><span>Lulus S1 Sistem Informasi</span></div>
-      <div><b>Jul 2025</b><span>Mulai di BPR Kredit Mandiri</span></div>
+      <div><b>3.61</b><span data-i18n="meta-gpa">IPK / 4.00 — UMN</span></div>
+      <div><b>830</b><span data-i18n="meta-toeic">Skor TOEIC / 990</span></div>
+      <div><b>2025</b><span data-i18n="meta-grad">Lulus S1 Sistem Informasi</span></div>
+      <div><b>Jul 2025</b><span data-i18n="meta-start">Mulai di BPR Kredit Mandiri</span></div>
     </div>
   </section>
 
   <section class="block" id="tentang">
-    <h2 class="title">Tentang Saya</h2>
-    <p class="body-text">Halo, saya <strong>Jonathan Sutanto</strong>, seorang Data Intelligence Specialist. Fokus saya adalah menerjemahkan data yang kompleks menjadi laporan, dashboard, dan insight yang rapi dan mudah dipakai untuk mengambil keputusan — mulai dari query SQL dan pipeline ETL hingga visualisasi Power BI dan Tableau.</p>
-    <p class="body-text" style="margin-top:18px">Perjalanan saya dimulai sebagai Management Information System Intern di <strong>PT Danakini Indonesia</strong>, lalu berlanjut menjadi Data Intelligence Specialist di <strong>PT BPR Kredit Mandiri Indonesia</strong> sejak Juli 2025. Saya lulusan Sistem Informasi Universitas Multimedia Nusantara (2021–2025) dengan IPK 3.61/4.00. Bagi saya, data yang baik bukan sekadar lengkap, melainkan jelas sumbernya dan benar-benar mempermudah kerja penggunanya.</p>
+    <h2 class="title" data-i18n="about-title">Tentang Saya</h2>
+    <p class="body-text" data-i18n="about-p1">Halo, saya <strong>Jonathan Sutanto</strong>, seorang Data Intelligence Specialist. Fokus saya adalah menerjemahkan data yang kompleks menjadi laporan, dashboard, dan insight yang rapi dan mudah dipakai untuk mengambil keputusan — mulai dari query SQL dan pipeline ETL hingga visualisasi Power BI dan Tableau.</p>
+    <p class="body-text" style="margin-top:18px" data-i18n="about-p2">Perjalanan saya dimulai sebagai Management Information System Intern di <strong>PT Danakini Indonesia</strong>, lalu berlanjut menjadi Data Intelligence Specialist di <strong>PT BPR Kredit Mandiri Indonesia</strong> sejak Juli 2025. Saya lulusan Sistem Informasi Universitas Multimedia Nusantara (2021–2025) dengan IPK 3.61/4.00. Bagi saya, data yang baik bukan sekadar lengkap, melainkan jelas sumbernya dan benar-benar mempermudah kerja penggunanya.</p>
   </section>
 
   <hr class="sep">
@@ -192,10 +196,10 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
   <section class="block">
     <h2 class="title">Curriculum Vitae</h2>
     <div class="split">
-      <p>Minta resume lengkap saya untuk melihat rincian latar belakang pendidikan, pengalaman, dan keahlian — saya kirimkan lewat email.</p>
+      <p data-i18n="cv-text">Minta resume lengkap saya untuk melihat rincian latar belakang pendidikan, pengalaman, dan keahlian — saya kirimkan lewat email.</p>
       <div class="act" style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn" href="mailto:jnthnsutanto@gmail.com?subject=Permintaan%20CV%20—%20Jonathan%20Sutanto">Minta CV <span aria-hidden="true">→</span></a>
-        <button class="btn" id="copyEmail" type="button" style="background:transparent;color:var(--ink)">Salin Email</button>
+        <a class="btn" id="cvBtn" href="mailto:jnthnsutanto@gmail.com?subject=Permintaan%20CV%20—%20Jonathan%20Sutanto" data-i18n="cv-btn">Minta CV <span aria-hidden="true">→</span></a>
+        <button class="btn" id="copyEmail" type="button" style="background:transparent;color:var(--ink)" data-i18n="cv-copy">Salin Email</button>
       </div>
     </div>
     <p id="copyMsg" role="status"></p>
@@ -204,23 +208,23 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
   <hr class="sep">
 
   <section class="block" id="pengalaman">
-    <h2 class="title">Pengalaman</h2>
+    <h2 class="title" data-i18n="exp-title">Pengalaman</h2>
     <div class="exp">
       <article class="exp-item">
         <div>
           <h3>Data Intelligence Specialist</h3>
-          <p class="org">PT BPR Kredit Mandiri Indonesia — Perbankan / BPR</p>
-          <p class="desc">Mengolah dan menganalisis data perbankan, membangun insight dan dashboard untuk mendukung keputusan bisnis, serta menjaga kualitas data. Fokus pada SQL, Python, dan BI tools untuk mengubah data transaksi dan operasional menjadi laporan yang dapat langsung ditindaklanjuti.</p>
-          <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>Data Perbankan</span></div>
+          <p class="org" data-i18n="exp1-org">PT BPR Kredit Mandiri Indonesia — Perbankan / BPR</p>
+          <p class="desc" data-i18n="exp1-desc">Mengolah dan menganalisis data perbankan, membangun insight dan dashboard untuk mendukung keputusan bisnis, serta menjaga kualitas data. Fokus pada SQL, Python, dan BI tools untuk mengubah data transaksi dan operasional menjadi laporan yang dapat langsung ditindaklanjuti.</p>
+          <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span data-i18n="exp1-tag">Data Perbankan</span></div>
         </div>
-        <span class="date">Jul 2025 — Sekarang</span>
+        <span class="date" data-i18n="exp1-date">Jul 2025 — Sekarang</span>
       </article>
       <article class="exp-item">
         <div>
           <h3>Management Information System Intern</h3>
           <p class="org">PT Danakini Indonesia</p>
-          <p class="desc">Mendukung sistem informasi manajemen, pengolahan data, dan reporting. Di sinilah fondasi kombinasi SQL dan business intelligence saya terbentuk, sebelum naik ke peran specialist.</p>
-          <div class="tags"><span>MIS</span><span>Reporting</span><span>Pengolahan Data</span></div>
+          <p class="desc" data-i18n="exp2-desc">Mendukung sistem informasi manajemen, pengolahan data, dan reporting. Di sinilah fondasi kombinasi SQL dan business intelligence saya terbentuk, sebelum naik ke peran specialist.</p>
+          <div class="tags"><span>MIS</span><span>Reporting</span><span data-i18n="exp2-tag">Pengolahan Data</span></div>
         </div>
         <span class="date">Jan 2024 — Jan 2025</span>
       </article>
@@ -230,14 +234,14 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
   <hr class="sep">
 
   <section class="block" id="pendidikan">
-    <h2 class="title">Pendidikan</h2>
+    <h2 class="title" data-i18n="edu-title">Pendidikan</h2>
     <div class="exp">
       <article class="exp-item">
         <div>
-          <h3>Sarjana Sistem Informasi (S1)</h3>
+          <h3 data-i18n="edu-h3">Sarjana Sistem Informasi (S1)</h3>
           <p class="org">Universitas Multimedia Nusantara (UMN)</p>
-          <p class="desc">Fokus pada sistem informasi, database, analisis sistem, dan business intelligence. Lulus dengan IPK 3.61/4.00.</p>
-          <div class="tags"><span>IPK 3.61 / 4.00</span><span>Database</span><span>Business Intelligence</span></div>
+          <p class="desc" data-i18n="edu-desc">Fokus pada sistem informasi, database, analisis sistem, dan business intelligence. Lulus dengan IPK 3.61/4.00.</p>
+          <div class="tags"><span data-i18n="edu-tag">IPK 3.61 / 4.00</span><span>Database</span><span>Business Intelligence</span></div>
         </div>
         <span class="date">2021 — 2025</span>
       </article>
@@ -255,8 +259,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
   <hr class="sep">
 
   <section class="block" id="keahlian">
-    <h2 class="title">Tech Stack &amp; Keahlian</h2>
-    <p class="body-text" style="margin-bottom:14px">Tools yang saya pakai sehari-hari untuk mengolah, memindahkan, dan memvisualisasikan data.</p>
+    <h2 class="title" data-i18n="skills-title">Tech Stack &amp; Keahlian</h2>
+    <p class="body-text" style="margin-bottom:14px" data-i18n="skills-intro">Tools yang saya pakai sehari-hari untuk mengolah, memindahkan, dan memvisualisasikan data.</p>
     <ul class="skill-list">
       <li>
         <svg class="px px-float" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="3" fill="#3f7fb5"/><rect x="2" y="5" width="12" height="6" fill="#a9cbe8"/><rect x="2" y="11" width="12" height="3" fill="#3f7fb5"/></svg>
@@ -275,40 +279,152 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0 40px;disp
         <b>ETL &amp; Google Cloud Platform</b> <small>PIPELINE</small>
       </li>
     </ul>
-    <p class="body-text" style="margin-top:22px;font-size:15px">Bahasa: <strong>Indonesia</strong> — native · <strong>Inggris</strong> — TOEIC 830/990.</p>
+    <p class="body-text" style="margin-top:22px;font-size:15px" data-i18n="lang-line">Bahasa: <strong>Indonesia</strong> — native · <strong>Inggris</strong> — TOEIC 830/990.</p>
   </section>
 
   <hr class="sep">
 
   <section class="block" id="kontak">
-    <h2 class="title">Media Sosial &amp; Kontak</h2>
-    <p class="contact-note">Punya kebutuhan data, dashboard, atau kolaborasi konten? Kirim pesan lewat email, atau lihat kode dan proyek saya di GitHub.</p>
+    <h2 class="title" data-i18n="contact-title">Media Sosial &amp; Kontak</h2>
+    <p class="contact-note" data-i18n="contact-note">Punya kebutuhan data, dashboard, atau kolaborasi konten? Kirim pesan lewat email, atau lihat kode dan proyek saya di GitHub.</p>
     <ul class="social" style="margin-top:26px">
       <li><a href="mailto:jnthnsutanto@gmail.com"><span class="dash"></span>Email <small>jnthnsutanto@gmail.com</small><span class="arr">→</span></a></li>
       <li><a href="https://github.com/jnthnsutanto1509" target="_blank" rel="noopener"><span class="dash"></span>GitHub <small>@jnthnsutanto1509</small><span class="arr">→</span></a></li>
       <li><a href="https://www.instagram.com/jnthn1509" target="_blank" rel="noopener"><span class="dash"></span>Instagram <small>@jnthn1509</small><span class="arr">→</span></a></li>
-      <li><a href="#tentang"><span class="dash"></span>Lokasi <small>Kab. Bogor, Indonesia · Asia/Jakarta</small><span class="arr">→</span></a></li>
+      <li><a href="#tentang"><span class="dash"></span><span data-i18n="contact-location">Lokasi</span> <small data-i18n="contact-location-detail">Kab. Bogor, Indonesia · Asia/Jakarta</small><span class="arr">→</span></a></li>
     </ul>
   </section>
 
   <footer>
     <span>© 2026 Jonathan Sutanto</span>
-    <span>Data Intelligence Specialist — Kab. Bogor, Indonesia</span>
+    <span data-i18n="footer-role">Data Intelligence Specialist — Kab. Bogor, Indonesia</span>
   </footer>
 </main>
 
 <button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
 
 <script>
+var I18N = {
+  id: {
+    'nav-home': 'Beranda', 'nav-about': 'Tentang', 'nav-exp': 'Pengalaman', 'nav-skills': 'Keahlian', 'nav-contact': 'Kontak',
+    'hero-lead': 'Mengubah data mentah menjadi keputusan. Spesialisasi di SQL, Python, Power BI, dan ETL untuk data perbankan dan operasional — berbasis di Kab. Bogor, Indonesia.',
+    'hero-btn': 'Lihat Pengalaman <span aria-hidden="true">→</span>',
+    'hero-link': 'Diskusi &amp; Kontak',
+    'photo-cap': 'Kab. Bogor, Indonesia — terbuka untuk peluang &amp; kolaborasi data.',
+    'meta-gpa': 'IPK / 4.00 — UMN', 'meta-toeic': 'Skor TOEIC / 990', 'meta-grad': 'Lulus S1 Sistem Informasi', 'meta-start': 'Mulai di BPR Kredit Mandiri',
+    'about-title': 'Tentang Saya',
+    'about-p1': 'Halo, saya <strong>Jonathan Sutanto</strong>, seorang Data Intelligence Specialist. Fokus saya adalah menerjemahkan data yang kompleks menjadi laporan, dashboard, dan insight yang rapi dan mudah dipakai untuk mengambil keputusan — mulai dari query SQL dan pipeline ETL hingga visualisasi Power BI dan Tableau.',
+    'about-p2': 'Perjalanan saya dimulai sebagai Management Information System Intern di <strong>PT Danakini Indonesia</strong>, lalu berlanjut menjadi Data Intelligence Specialist di <strong>PT BPR Kredit Mandiri Indonesia</strong> sejak Juli 2025. Saya lulusan Sistem Informasi Universitas Multimedia Nusantara (2021–2025) dengan IPK 3.61/4.00. Bagi saya, data yang baik bukan sekadar lengkap, melainkan jelas sumbernya dan benar-benar mempermudah kerja penggunanya.',
+    'cv-text': 'Minta resume lengkap saya untuk melihat rincian latar belakang pendidikan, pengalaman, dan keahlian — saya kirimkan lewat email.',
+    'cv-btn': 'Minta CV <span aria-hidden="true">→</span>',
+    'cv-copy': 'Salin Email',
+    'cv-subject': 'Permintaan CV — Jonathan Sutanto',
+    'exp-title': 'Pengalaman',
+    'exp1-org': 'PT BPR Kredit Mandiri Indonesia — Perbankan / BPR',
+    'exp1-desc': 'Mengolah dan menganalisis data perbankan, membangun insight dan dashboard untuk mendukung keputusan bisnis, serta menjaga kualitas data. Fokus pada SQL, Python, dan BI tools untuk mengubah data transaksi dan operasional menjadi laporan yang dapat langsung ditindaklanjuti.',
+    'exp1-tag': 'Data Perbankan',
+    'exp1-date': 'Jul 2025 — Sekarang',
+    'exp2-desc': 'Mendukung sistem informasi manajemen, pengolahan data, dan reporting. Di sinilah fondasi kombinasi SQL dan business intelligence saya terbentuk, sebelum naik ke peran specialist.',
+    'exp2-tag': 'Pengolahan Data',
+    'edu-title': 'Pendidikan',
+    'edu-h3': 'Sarjana Sistem Informasi (S1)',
+    'edu-desc': 'Fokus pada sistem informasi, database, analisis sistem, dan business intelligence. Lulus dengan IPK 3.61/4.00.',
+    'edu-tag': 'IPK 3.61 / 4.00',
+    'skills-title': 'Tech Stack &amp; Keahlian',
+    'skills-intro': 'Tools yang saya pakai sehari-hari untuk mengolah, memindahkan, dan memvisualisasikan data.',
+    'lang-line': 'Bahasa: <strong>Indonesia</strong> — native · <strong>Inggris</strong> — TOEIC 830/990.',
+    'contact-title': 'Media Sosial &amp; Kontak',
+    'contact-note': 'Punya kebutuhan data, dashboard, atau kolaborasi konten? Kirim pesan lewat email, atau lihat kode dan proyek saya di GitHub.',
+    'contact-location': 'Lokasi',
+    'contact-location-detail': 'Kab. Bogor, Indonesia · Asia/Jakarta',
+    'footer-role': 'Data Intelligence Specialist — Kab. Bogor, Indonesia',
+    'brand-aria': 'Beranda Jonathan Sutanto',
+    'nav-aria': 'Navigasi',
+    'photo-alt': 'Foto profil Jonathan Sutanto',
+    'top-aria': 'Kembali ke atas',
+    'copied': 'Email tersalin: '
+  },
+  en: {
+    'nav-home': 'Home', 'nav-about': 'About', 'nav-exp': 'Experience', 'nav-skills': 'Skills', 'nav-contact': 'Contact',
+    'hero-lead': 'Turning raw data into decisions. Specializing in SQL, Python, Power BI, and ETL for banking and operational data — based in Bogor Regency, Indonesia.',
+    'hero-btn': 'View Experience <span aria-hidden="true">→</span>',
+    'hero-link': 'Get in Touch',
+    'photo-cap': 'Bogor Regency, Indonesia — open to data opportunities &amp; collaboration.',
+    'meta-gpa': 'GPA / 4.00 — UMN', 'meta-toeic': 'TOEIC Score / 990', 'meta-grad': 'B.Sc. Information Systems Graduate', 'meta-start': 'Started at BPR Kredit Mandiri',
+    'about-title': 'About Me',
+    'about-p1': 'Hi, I\'m <strong>Jonathan Sutanto</strong>, a Data Intelligence Specialist. My focus is translating complex data into clean, easy-to-use reports, dashboards, and insights for decision-making — from SQL queries and ETL pipelines to Power BI and Tableau visualizations.',
+    'about-p2': 'My journey began as a Management Information System Intern at <strong>PT Danakini Indonesia</strong>, then continued as a Data Intelligence Specialist at <strong>PT BPR Kredit Mandiri Indonesia</strong> since July 2025. I graduated in Information Systems from Universitas Multimedia Nusantara (2021–2025) with a GPA of 3.61/4.00. To me, good data is not just complete — it has clear sources and genuinely makes its users\' work easier.',
+    'cv-text': 'Request my full resume to see the details of my education, experience, and skills — I\'ll send it by email.',
+    'cv-btn': 'Request CV <span aria-hidden="true">→</span>',
+    'cv-copy': 'Copy Email',
+    'cv-subject': 'CV Request — Jonathan Sutanto',
+    'exp-title': 'Experience',
+    'exp1-org': 'PT BPR Kredit Mandiri Indonesia — Banking / Rural Bank (BPR)',
+    'exp1-desc': 'Processing and analyzing banking data, building insights and dashboards to support business decisions, and maintaining data quality. Focused on SQL, Python, and BI tools to turn transactional and operational data into reports that can be acted on right away.',
+    'exp1-tag': 'Banking Data',
+    'exp1-date': 'Jul 2025 — Present',
+    'exp2-desc': 'Supported management information systems, data processing, and reporting. This is where the foundation of my SQL and business intelligence combination was formed, before I moved up to a specialist role.',
+    'exp2-tag': 'Data Processing',
+    'edu-title': 'Education',
+    'edu-h3': 'Bachelor of Information Systems',
+    'edu-desc': 'Focused on information systems, databases, systems analysis, and business intelligence. Graduated with a GPA of 3.61/4.00.',
+    'edu-tag': 'GPA 3.61 / 4.00',
+    'skills-title': 'Tech Stack &amp; Skills',
+    'skills-intro': 'The tools I use every day to process, move, and visualize data.',
+    'lang-line': 'Languages: <strong>Indonesian</strong> — native · <strong>English</strong> — TOEIC 830/990.',
+    'contact-title': 'Social Media &amp; Contact',
+    'contact-note': 'Have a data, dashboard, or content collaboration need? Send me a message by email, or take a look at my code and projects on GitHub.',
+    'contact-location': 'Location',
+    'contact-location-detail': 'Bogor Regency, Indonesia · Asia/Jakarta',
+    'footer-role': 'Data Intelligence Specialist — Bogor Regency, Indonesia',
+    'brand-aria': 'Jonathan Sutanto — Home',
+    'nav-aria': 'Navigation',
+    'photo-alt': 'Profile photo of Jonathan Sutanto',
+    'top-aria': 'Back to top',
+    'copied': 'Email copied: '
+  }
+};
+var THEME_STR = {
+  id: { toDark: 'Ganti ke mode gelap', toLight: 'Ganti ke mode terang', dark: 'Gelap', light: 'Terang' },
+  en: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode', dark: 'Dark', light: 'Light' }
+};
+var currentLang = 'id';
 var themeToggle = document.getElementById('themeToggle');
 var themeLabel = document.getElementById('themeLabel');
+var langIdBtn = document.getElementById('langId');
+var langEnBtn = document.getElementById('langEn');
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   var isDark = theme === 'dark';
+  var t = THEME_STR[currentLang];
   themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-  themeToggle.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
-  themeLabel.textContent = isDark ? 'Terang' : 'Gelap';
+  themeToggle.setAttribute('aria-label', isDark ? t.toLight : t.toDark);
+  themeLabel.textContent = isDark ? t.light : t.dark;
 }
+function applyLang(lang){
+  currentLang = lang;
+  var dict = I18N[lang];
+  document.documentElement.setAttribute('lang', lang);
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute('data-i18n');
+    if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+  }
+  var brand = document.querySelector('.brand');
+  if (brand) brand.setAttribute('aria-label', dict['brand-aria']);
+  var navMain = document.querySelector('nav.main');
+  if (navMain) navMain.setAttribute('aria-label', dict['nav-aria']);
+  var photo = document.querySelector('.photo-frame img');
+  if (photo) photo.setAttribute('alt', dict['photo-alt']);
+  document.getElementById('toTop').setAttribute('aria-label', dict['top-aria']);
+  var cvBtn = document.getElementById('cvBtn');
+  if (cvBtn) cvBtn.setAttribute('href', 'mailto:jnthnsutanto@gmail.com?subject=' + encodeURIComponent(dict['cv-subject']));
+  langIdBtn.setAttribute('aria-pressed', lang === 'id' ? 'true' : 'false');
+  langEnBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+}
+langIdBtn.addEventListener('click', function(){ applyLang('id'); });
+langEnBtn.addEventListener('click', function(){ applyLang('en'); });
 applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 themeToggle.addEventListener('click', function(){
   var cur = document.documentElement.getAttribute('data-theme') || 'light';
@@ -318,7 +434,7 @@ document.getElementById('copyEmail').addEventListener('click', function(){
   var email = 'jnthnsutanto@gmail.com';
   var msg = document.getElementById('copyMsg');
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(email).then(function(){ msg.textContent = 'Email tersalin: ' + email; });
+    navigator.clipboard.writeText(email).then(function(){ msg.textContent = I18N[currentLang]['copied'] + email; });
   } else { msg.textContent = email; }
 });
 var toTop = document.getElementById('toTop');
